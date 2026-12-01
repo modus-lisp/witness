@@ -66,12 +66,27 @@ A machine signs with its own key (`load-or-create-key`, a 0600 file). Your own r
 
 ## Use
 
+witness is a library; it has no command of its own.
+
 ```lisp
 (asdf:load-system :witness/evidence)
-(asdf:test-system :witness)        ; offline; includes a real Nitro document
 ```
 
-Depends on cl-nostr, natrium, secp256k1-fast, json-simple and cl-sev-snp.
+Depends on cl-nostr, natrium, secp256k1-fast, json-simple and cl-sev-snp. Sibling
+checkouts beside this one, as in the workspace or CI, are found by `bin/test`.
+
+## Tests
+
+```sh
+bin/test    # offline, a few seconds; includes a real Nitro document
+```
+
+`bin/test` runs `(asdf:test-system :witness)`. It is a Lisp file that runs on `$LISP`
+(default `sbcl`): `LISP=modus bin/test`.
+
+`contrib/opensecret-routed.lisp` reads a Maple release's route table and signs it as a
+`routed` statement. It needs a Maple checkout and a key, so it is run by hand; its header
+says how.
 
 ## License
 

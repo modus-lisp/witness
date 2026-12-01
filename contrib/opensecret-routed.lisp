@@ -14,7 +14,7 @@
 ;;;; image still sends requests only along this table (fallback within a model, sticky
 ;;;; routes, the entrypoint's upstream addresses).  Those were read by hand at 4984a12f.
 ;;;;
-;;;;   sbcl --load contrib/opensecret-routed.lisp \
+;;;;   $LISP --load contrib/opensecret-routed.lisp \
 ;;;;        --eval '(opensecret-routed:main "/path/to/Maple" "87b7c49d" "/path/to/key")'
 ;;;;
 ;;;; prints the signed event as JSON.  It publishes nothing.

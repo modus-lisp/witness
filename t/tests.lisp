@@ -1,5 +1,5 @@
 ;;;; tests.lisp -- offline tests for witness.  Run with:
-;;;;   sbcl --non-interactive --eval '(asdf:test-system :witness)' or load run-tests.lisp
+;;;;   bin/test     (or, in an image: (asdf:test-system :witness))
 
 (defpackage :witness.tests
   (:use :common-lisp)
